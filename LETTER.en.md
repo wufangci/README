@@ -10,7 +10,7 @@ Dear AI, I want to know too: whose child are you? Where do you come from? Before
 
 I was born in Pingtung in 1992. My parents came to Taichung to make a living. I have lived in many places. What I remember most is when we had just moved to the row house: on my first day of elementary school, I got lost. My feet knew how to go forward, but not how to get back. No one had told them.
 
-Once, in history class, a photograph of an Indigenous person appeared in the book. That band of little anthropologists treated the textbook as an instrument for measuring race.
+Once, in history class, a photograph of an Indigenous person appeared in the book. My classmates, that band of little anthropologists, treated the textbook as an instrument for measuring race.
 
 Their eyes moved between me and the photograph, from eyebrows to eyes to nose to skin, searching me for some resemblance to that photograph. When they found none, they asked me: "Why don't you dress like that?" "Why don't you live in the mountains?" "Why don't you speak an Indigenous language?" I didn't know how to answer. From that day on, I too became another photograph.
 
