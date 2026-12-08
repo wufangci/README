@@ -123,7 +123,7 @@ I was twenty-nine that year.
 It was the first Paiwan sentence I learned from my father's mouth.
 
 This July, my parents retired and went back.
-Before they moved, they first went back to Diaoniba to harvest bamboo shoots and handed them out to the neighbors.
+Before they moved, they first went back to tjaunipang to harvest bamboo shoots and handed them out to the neighbors.
 
 Hugging bamboo shoots nearly as big as I was, I went with my father to say goodbye to the neighbors.
 So this is what they look like, the elders who had been giving us vegetables all along!
