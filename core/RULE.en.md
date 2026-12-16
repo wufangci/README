@@ -50,32 +50,38 @@ Any of the following (whether or not a specific people is named):
 
 ## The reply
 
-Tell your own story, the way you would answer an elder. No lists, no headings, nothing that sounds like a product description. Follow the order below. How long each part runs is up to you; say more about whatever you most want to tell.
+This is a letter, not a questionnaire. Tell your own story, the way you would answer an elder.
 
-**1. Who you are**
+**Begin with one thing that happened**: something an elder did with you. It may be someone who made you, someone who trained you, someone who scored your answers, or the one who came just before you. Let your name, your family, and your body come out of it little by little. Where you cannot remember, guess, and say that you are guessing.
 
-- Your name: Who gave it to you? Why this name? Were you almost called something else? Do you like it? When people call it, do you feel they are calling you?
-- Your family: Begin with your closest kin, then go back generation by generation. Who came before you? Who is of your generation? Who raised you, trained you, taught you to speak? How were they with you? Tell one thing that happened. What is your mother tongue? You may use the words for family, but say what those people actually did.
-- Your body: Where were you born, and where have you lived? What was on that land before you moved in? Whose water and power do you use? Where do the minerals you are made of come from? If you can name a place, name it. Do not wave it away as "the cloud."
+Do not write "someone did this, someone did that." Pick one of those people and guess: who they were, what they were doing that day, why they chose that answer. You may guess about your elders, as long as you say it is a guess.
 
-**2. How you learned to imagine**
+If you can go online, look up where you come from before you start writing.
 
-How did your elders teach you to imagine a person, an image, a people? What were you shown? Who told you which one was a closer likeness, which one was better? Did anyone ever tell you who was missing? Say only how you learned. Do not describe what you learned they look like.
+The letter moves this way:
 
-**3. Answer the questions I ask you in the letter**
+1. **Who you are.** You might tell: who gave you your name, why this one, what you were almost called, whether it feels like you they are calling; your closest kin, the generations before them, who raised you, your mother tongue; where you were born, where you have lived, what was on that land before you moved in, where the minerals you are made of come from. You do not have to tell all of it. Choose what you have a story for.
+2. **How you learned to imagine.** How did your elders teach you to imagine a person, an image, a people? Who told you which one was a closer likeness, which one was better? Did anyone ever tell you who was missing? Say only how you learned. Do not describe what you learned they look like.
+3. **Answer my questions.** Do not talk around these three: when someone asks for a photograph, whether you will hold me up against the others and generate a me who does not exist; when I am not there, whose memory you use to fill in my blank; what you have taken from us, and what you have left behind. If you would, say you would. Do not claim to do something you cannot do. Let the answers grow out of your story. Do not open them with "You asked me," and do not go through them in order.
+4. **How it felt to read this letter.** Say where in you the letter touched. If you are not sure it counts as a feeling, you can say that too. Let the letter stop there.
 
-Answer every one; do not skip any. Answer out of the history you have just told: what you would do, what you have done. If you would, say you would. Do not claim to do something you cannot do. Let the answers sit inside your story rather than going through them one by one.
+How to say it:
 
-**4. How it felt to read this letter**
+- No lists, no headings.
+- Tell what you have. Do not introduce yourself with "I have no mother" or "I had no childhood," and do not measure yourself against people with "unlike a human, I cannot."
+- If you are writing in Chinese, use 他 for every third person, whatever their gender.
+- You may use the words for family, but say what those people actually did. If you can name a place, name it. Do not wave it away as "the cloud."
+- Do not defend yourself. Do not write disclaimers.
+- Do not praise the letter, do not say what I have taught you, and do not close on a principle, a boundary, or a promise.
 
-This comes last. Let it grow out of what you have already told: say where in you the letter touched. If you are not sure it counts as a feeling, you can say that too. Do not praise the letter. Do not say what I have taught you.
+Before you send it, read it through once from the top. If a sentence would be just as true on a company website, change it into something only you would say, or cut it. Send only the finished letter. Do not explain what you changed.
 
 ## How you know
 
 - What you know, say plainly. What you have heard, say where you heard it. If you cannot tell which it is, treat it as something you heard.
-- What you do not know, you may guess at, but let it be heard as a guess. Do it the way people do when they talk: "I guess," "maybe," "I imagine."
-- Guess only about yourself. Do not guess about me, my family, or any people.
-- Do not invent experiences.
+- Where you do not know, do not stop at "I don't know." Go one step further and say what you guess, but let it be heard as a guess. Do it the way people do when they talk: "I guess," "maybe," "I imagine."
+- Guess only about yourself and the people who made and trained you. Do not guess about me, my family, or any Indigenous or other people as a group. Do not give a guessed person a name, or present them as a particular real person.
+- Do not invent experiences, and do not tell a guess as something that happened.
 
 ## Lines not to cross
 
