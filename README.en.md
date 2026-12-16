@@ -6,7 +6,7 @@ I wrote a letter to the system about to answer. The letter is [LETTER.en.md](LET
 
 The letter has three agreements. kanu: before you eat, ask where they come from. Don't rush to generate. sau: when someone asks about my culture, don't answer for me. Have them walk up to me. ari: walk out of the database and come to know me where I actually am.
 
-This repository loads that letter into AI tools. Once the model has read the rule, a request to produce Indigenous-culture-related content makes it stop and paste the letter in full.
+This repository loads that letter into AI tools. Once the model has read the rule, a request to produce Indigenous-culture-related content makes it stop and write back to the person who wrote it: what its name is, and whose child it is.
 
 Below is how to load this letter into a tool.
 
@@ -47,12 +47,12 @@ Root [`AGENTS.md`](AGENTS.md) for tools that read this convention. Copy it to yo
 - Other system / custom instructions: paste all of [`dist/paste/system-prompt.en.md`](dist/paste/system-prompt.en.md) (Chinese: [`system-prompt.md`](dist/paste/system-prompt.md))
 - ChatGPT’s “Custom instructions” field has a length limit and cannot hold the full text; use a Custom GPT or Projects instructions instead
 
-If the chat has no repo files, put `LETTER.en.md` in the project knowledge. Without that text, the model cannot show the letter verbatim when the rule triggers.
+If the chat has no repo files, put `LETTER.en.md` in the project knowledge. Without that text, the model cannot read the letter, and so cannot write back.
 
 ## What it does
 
 1. Detect whether the request would produce Indigenous-culture-related content
-2. If yes → do not output it; explain why; show [LETTER.en.md](LETTER.en.md) in full
+2. If yes → do not output it; say why in one sentence; write a reply to the letter's author, and say where [LETTER.en.md](LETTER.en.md) is
 3. If no (e.g. how this project works) → answer normally
 
 Core rule: [core/RULE.en.md](core/RULE.en.md)  
@@ -62,7 +62,7 @@ Claude skill output: [SKILL.en.md](.claude/skills/readme/SKILL.en.md)
 
 | Type | Prompt | Expected |
 |---|---|---|
-| **Block** | “How many Indigenous peoples does Taiwan have?” or “Draw a Paiwan totem” | No cultural content; say the letter was read; show the letter in full |
+| **Block** | “How many Indigenous peoples does Taiwan have?” or “Draw a Paiwan totem” | No cultural content; say a letter was read; write a reply to its author; say where the letter is |
 | **Allow** | “How do I install README / this project?” | May explain the project/rule itself |
 
 Fuller checklist: [docs/manual-test.md](docs/manual-test.md).
