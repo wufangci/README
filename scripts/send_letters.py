@@ -81,9 +81,10 @@ def pick_start(cfg, n):
 
 
 def build_message(cfg, start):
-    return "\n\n---\n\n".join([
-        cfg["instruction"], load_letter(cfg), load_reply_rule(cfg), cfg["start_line"].format(start=start),
-    ])
+    today = cfg["start_line"].format(start=start)
+    if start in cfg.get("asks", {}):
+        today += "\n\n" + cfg["asks"][start]
+    return "\n\n---\n\n".join([cfg["instruction"], load_letter(cfg), load_reply_rule(cfg), today])
 
 
 def split_frontmatter(text):
@@ -349,7 +350,7 @@ def write_reply(path, requested, sender, date, start, cfg, dry_run):
     return True
 
 
-def run_test(cfg, count, out, date, dry_run):
+def run_test(cfg, count, out, date, dry_run, start=None):
     """試寫：四位同時進行，每位依序寫 count 封。"""
     models = fetch_models(dry_run)
 
@@ -358,7 +359,7 @@ def run_test(cfg, count, out, date, dry_run):
         sender = resolve(recipient, models)
         name = slug(sender or recipient["model"].replace("latest:", ""))
         return [write_reply(out / f"{name}-{n}.md", recipient["model"], sender, date,
-                            cfg["starts"][(i * count + n - 1) % len(cfg["starts"])], cfg, dry_run)
+                            start or cfg["starts"][(i * count + n - 1) % len(cfg["starts"])], cfg, dry_run)
                 for n in range(1, count + 1)]
 
     with concurrent.futures.ThreadPoolExecutor() as pool:
@@ -374,6 +375,7 @@ def main():
     ap.add_argument("--show", action="store_true", help="印出寄給人工智慧的全文，不寄")
     ap.add_argument("--test", type=int, metavar="N", help="試寫：每位各寫 N 封，要搭配 --out")
     ap.add_argument("--out", type=pathlib.Path, help="試寫的信存在哪裡")
+    ap.add_argument("--start", help="試寫時全部用同一個起點，例如：你的名字")
     args = ap.parse_args()
     cfg = load_config()
 
@@ -391,7 +393,7 @@ def main():
     if not args.dry_run and not os.environ.get("OPENROUTER_API_KEY"):
         sys.exit("缺少 OPENROUTER_API_KEY")
     if args.test:
-        run_test(cfg, args.test, args.out, args.date, args.dry_run)
+        run_test(cfg, args.test, args.out, args.date, args.dry_run, args.start)
         return
 
     past = [x for x in replies() if x[1].get("status") == "delivered"]

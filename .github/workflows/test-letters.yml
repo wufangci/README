@@ -8,6 +8,9 @@ on:
       count:
         description: 每位各寫幾封
         default: "3"
+      start:
+        description: 全部用同一個起點（留空就輪流）
+        default: ""
 
 permissions:
   contents: write
@@ -27,9 +30,10 @@ jobs:
           python-version: "3.12"
 
       - name: 試寫
-        run: python scripts/send_letters.py --test "$COUNT" --out "$RUNNER_TEMP/letters"
+        run: python scripts/send_letters.py --test "$COUNT" --out "$RUNNER_TEMP/letters" --start "$START"
         env:
           COUNT: ${{ inputs.count }}
+          START: ${{ inputs.start }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
 
       - name: 存到 mailbox-test 分支
