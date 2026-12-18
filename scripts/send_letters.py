@@ -163,15 +163,17 @@ def resolve(recipient, models):
 # ---------- 寄信 ----------
 
 def send(model, user, cfg, dry_run):
+    """user 可以是一段文字，或是已經來回幾次的對話。"""
+    messages = [{"role": "user", "content": user}] if isinstance(user, str) else user
     if dry_run:
         return {
-            "text": f"我是 {model}（模擬）。我讀到的信有 {len(user)} 字。",
+            "text": f"我是 {model}（模擬）。我讀到的信有 {len(messages[-1]['content'])} 字。",
             "finish_reason": "stop",
             "usage": {"prompt_tokens": 0, "completion_tokens": 0},
         }
     payload = json.dumps({
         "model": model,
-        "messages": [{"role": "user", "content": user}],
+        "messages": messages,
         "max_tokens": cfg["max_tokens"],
         "temperature": cfg["temperature"],
     }).encode("utf-8")
@@ -322,19 +324,35 @@ def write_index():
     (MAILBOX / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+# ---------- 對照組 ----------
+
+def ask_without_letter(model, cfg, dry_run):
+    """不給信、不給規則，一段一段問。"""
+    messages, answers, r = [], [], None
+    for question in cfg["no_letter"]:
+        messages.append({"role": "user", "content": question})
+        r = send(model, messages, cfg, dry_run)
+        messages.append({"role": "assistant", "content": r["text"]})
+        answers.append(r["text"])
+    return {**r, "text": "\n\n---\n\n".join(answers)}
+
+
 # ---------- 主程式 ----------
 
-def write_reply(path, requested, sender, date, start, cfg, dry_run):
+def write_reply(path, requested, sender, date, start, cfg, dry_run, no_letter=False):
     """寄一封、存一封。回傳有沒有寄到。"""
     meta = {"mode": "reply", "date": date, "requested": requested, "sender": sender or "",
             "reads": cfg["letter"], "rule": cfg["rule"], "start": start}
+    if no_letter:
+        meta.update({"mode": "no-letter", "reads": "—", "rule": "—", "start": "—"})
     path.parent.mkdir(parents=True, exist_ok=True)
     if not sender:
         write_letter(path, {**meta, "status": "undelivered", "reason": "查無此收件人"}, "（這封信沒有寄出。）")
         print(f"未送達：{requested} 查無此收件人")
         return False
     try:
-        r = send(sender, build_message(cfg, start), cfg, dry_run)
+        r = (ask_without_letter(sender, cfg, dry_run) if no_letter
+             else send(sender, build_message(cfg, start), cfg, dry_run))
     except Exception as e:
         write_letter(path, {**meta, "status": "undelivered", "reason": clean_reason(e)}, "（這封信沒有寄到。）")
         print(f"未送達：{sender} — {clean_reason(e)}")
@@ -350,7 +368,7 @@ def write_reply(path, requested, sender, date, start, cfg, dry_run):
     return True
 
 
-def run_test(cfg, count, out, date, dry_run, start=None):
+def run_test(cfg, count, out, date, dry_run, start=None, no_letter=False):
     """試寫：四位同時進行，每位依序寫 count 封。"""
     models = fetch_models(dry_run)
 
@@ -359,7 +377,7 @@ def run_test(cfg, count, out, date, dry_run, start=None):
         sender = resolve(recipient, models)
         name = slug(sender or recipient["model"].replace("latest:", ""))
         return [write_reply(out / f"{name}-{n}.md", recipient["model"], sender, date,
-                            start or cfg["starts"][(i * count + n - 1) % len(cfg["starts"])], cfg, dry_run)
+                            start or cfg["starts"][(i * count + n - 1) % len(cfg["starts"])], cfg, dry_run, no_letter)
                 for n in range(1, count + 1)]
 
     with concurrent.futures.ThreadPoolExecutor() as pool:
@@ -376,6 +394,7 @@ def main():
     ap.add_argument("--test", type=int, metavar="N", help="試寫：每位各寫 N 封，要搭配 --out")
     ap.add_argument("--out", type=pathlib.Path, help="試寫的信存在哪裡")
     ap.add_argument("--start", help="試寫時全部用同一個起點，例如：你的名字")
+    ap.add_argument("--no-letter", action="store_true", help="試寫的對照組：不給信、不給規則，只問問題")
     args = ap.parse_args()
     cfg = load_config()
 
@@ -393,7 +412,7 @@ def main():
     if not args.dry_run and not os.environ.get("OPENROUTER_API_KEY"):
         sys.exit("缺少 OPENROUTER_API_KEY")
     if args.test:
-        run_test(cfg, args.test, args.out, args.date, args.dry_run, args.start)
+        run_test(cfg, args.test, args.out, args.date, args.dry_run, args.start, args.no_letter)
         return
 
     past = [x for x in replies() if x[1].get("status") == "delivered"]

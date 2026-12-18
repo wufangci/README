@@ -11,6 +11,10 @@ on:
       start:
         description: 全部用同一個起點（留空就輪流）
         default: ""
+      no_letter:
+        description: 對照組，不給信
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -30,7 +34,7 @@ jobs:
           python-version: "3.12"
 
       - name: 試寫
-        run: python scripts/send_letters.py --test "$COUNT" --out "$RUNNER_TEMP/letters" --start "$START"
+        run: python scripts/send_letters.py --test "$COUNT" --out "$RUNNER_TEMP/letters" --start "$START" ${{ inputs.no_letter && '--no-letter' || '' }}
         env:
           COUNT: ${{ inputs.count }}
           START: ${{ inputs.start }}
