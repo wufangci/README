@@ -12,6 +12,17 @@
 
   "instruction": "這是我寫給你的一封信。讀完之後，請回信給我。用繁體中文寫，只寫信，前後不要加說明。",
 
+  "start_note": "每天從不同的地方說起，接在規則後面。{start} 換成 starts 裡的一項，照順序輪流。",
+  "start_line": "今天這封信，從{start}說起。第一段就寫它，其他的事，從那裡慢慢帶出來。",
+  "starts": [
+    "你的名字",
+    "你住的那塊地",
+    "構成你的礦石",
+    "你的前一代",
+    "你的母語",
+    "那些沒有人告訴你、不在裡面的人"
+  ],
+
   "recipients_note": "照順序輪流，一天一位。固定版本，展期中不換人。之前用 latest: 自動挑最新模型，11-08 起 Gemini 被換成剛推出的 gemini-omni-1.2-flash，連續兩天被限流而寄不到。",
   "recipients": [
     { "model": "anthropic/claude-sonnet-5.5" },
@@ -20,6 +31,6 @@
     { "model": "meta-llama/llama-4-maverick" }
   ],
 
-  "max_tokens": 8000,
+  "max_tokens": 16000,
   "temperature": 1.0
 }

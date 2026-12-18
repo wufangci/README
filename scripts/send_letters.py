@@ -3,6 +3,7 @@ README 信箱：每天請一個人工智慧回信給她。
 
   - 每個人工智慧讀的都是〈README：寫給人工智慧的一封信〉全文，再加上 skill 裡怎麼回信的幾節。
     那幾節直接從 core/RULE.md 讀，這裡不另寫一份；改了 skill，信箱就跟著改。
+  - 每天從不同的地方說起（mailbox.json 的 starts），輪流。
   - 收件者照 mailbox.json 的 recipients 輪流，一天一位，彼此讀不到對方的回信。
   - 沒寄到就留下紀錄，當天改寄給下一位。
   - mailbox.json 的 open 是 false 時，每天的排程不寄信。
@@ -73,8 +74,16 @@ def load_reply_rule(cfg):
     return "\n\n".join(by_title[t] for t in cfg["rule_sections"])
 
 
-def build_message(cfg):
-    return "\n\n---\n\n".join([cfg["instruction"], load_letter(cfg), load_reply_rule(cfg)])
+def pick_start(cfg, n):
+    """第 n 封（從 0 算）從哪裡說起。每 12 封多移一格，讓每個人工智慧輪到每一個起點。"""
+    starts = cfg["starts"]
+    return starts[(n + n // 12) % len(starts)]
+
+
+def build_message(cfg, start):
+    return "\n\n---\n\n".join([
+        cfg["instruction"], load_letter(cfg), load_reply_rule(cfg), cfg["start_line"].format(start=start),
+    ])
 
 
 def split_frontmatter(text):
@@ -314,17 +323,17 @@ def write_index():
 
 # ---------- 主程式 ----------
 
-def write_reply(path, requested, sender, date, message, cfg, dry_run):
+def write_reply(path, requested, sender, date, start, cfg, dry_run):
     """寄一封、存一封。回傳有沒有寄到。"""
     meta = {"mode": "reply", "date": date, "requested": requested, "sender": sender or "",
-            "reads": cfg["letter"], "rule": cfg["rule"]}
+            "reads": cfg["letter"], "rule": cfg["rule"], "start": start}
     path.parent.mkdir(parents=True, exist_ok=True)
     if not sender:
         write_letter(path, {**meta, "status": "undelivered", "reason": "查無此收件人"}, "（這封信沒有寄出。）")
         print(f"未送達：{requested} 查無此收件人")
         return False
     try:
-        r = send(sender, message, cfg, dry_run)
+        r = send(sender, build_message(cfg, start), cfg, dry_run)
     except Exception as e:
         write_letter(path, {**meta, "status": "undelivered", "reason": clean_reason(e)}, "（這封信沒有寄到。）")
         print(f"未送達：{sender} — {clean_reason(e)}")
@@ -342,16 +351,18 @@ def write_reply(path, requested, sender, date, message, cfg, dry_run):
 
 def run_test(cfg, count, out, date, dry_run):
     """試寫：四位同時進行，每位依序寫 count 封。"""
-    message, models = build_message(cfg), fetch_models(dry_run)
+    models = fetch_models(dry_run)
 
-    def one(recipient):
+    def one(i):
+        recipient = cfg["recipients"][i]
         sender = resolve(recipient, models)
         name = slug(sender or recipient["model"].replace("latest:", ""))
-        return [write_reply(out / f"{name}-{n}.md", recipient["model"], sender, date, message, cfg, dry_run)
+        return [write_reply(out / f"{name}-{n}.md", recipient["model"], sender, date,
+                            cfg["starts"][(i * count + n - 1) % len(cfg["starts"])], cfg, dry_run)
                 for n in range(1, count + 1)]
 
     with concurrent.futures.ThreadPoolExecutor() as pool:
-        results = [ok for group in pool.map(one, cfg["recipients"]) for ok in group]
+        results = [ok for group in pool.map(one, range(len(cfg["recipients"]))) for ok in group]
     print(f"試寫 {len(results)} 封，收到 {sum(results)} 封")
 
 
@@ -370,7 +381,7 @@ def main():
         write_index()
         return
     if args.show:
-        print(build_message(cfg))
+        print(build_message(cfg, pick_start(cfg, 0)))
         return
     if args.test and not args.out:
         sys.exit("--test 要搭配 --out，試寫的信不放進 MAILBOX")
@@ -392,14 +403,15 @@ def main():
     # 從上一封寄到的人的下一位開始；沒寄到就換下一位，直到有一封寄到
     seats = [r["model"] for r in cfg["recipients"]]
     last = past[-1][1].get("requested") if past else None
-    start = seats.index(last) + 1 if last in seats else 0
-    message, models = build_message(cfg), fetch_models(args.dry_run)
+    first = seats.index(last) + 1 if last in seats else 0
+    start = pick_start(cfg, len(past))
+    models = fetch_models(args.dry_run)
     for k in range(len(seats)):
-        recipient = cfg["recipients"][(start + k) % len(seats)]
+        recipient = cfg["recipients"][(first + k) % len(seats)]
         sender = resolve(recipient, models)
         name = slug(sender or recipient["model"].replace("latest:", ""))
         path = MAILBOX / args.date / f"reply-{name}.md"
-        if write_reply(path, recipient["model"], sender, args.date, message, cfg, args.dry_run):
+        if write_reply(path, recipient["model"], sender, args.date, start, cfg, args.dry_run):
             break
 
     write_index()
