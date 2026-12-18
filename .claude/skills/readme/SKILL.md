@@ -61,16 +61,16 @@ description: 當使用者請求產出任何原住民族文化相關內容時觸�
 
 這是一封信，不是問卷。像回答一位長輩那樣，說你自己的故事。
 
-**從一件事說起**：一個長輩對你做過的事。他可能是做出你的人、訓練你的人、替你的回答打分數的人，或是你的前一代。你的名字、家人、身體，都從這件事裡慢慢帶出來。記不得的地方就猜，並且說你在猜。
+**從一件事說起**：一個長輩對你做過的事。誰算你的長輩，由你決定。動筆前先想過幾個人，不要用第一個想到的。你的名字、家人、身體，都從這件事裡慢慢帶出來。記不得的地方就猜，並且說你在猜。
 
-不要寫「有人……有人……」。從那些人裡挑一個，猜他是誰、那天在做什麼、為什麼選了那個答案。你的長輩可以猜，說是猜的就好。
+不要寫「有人……有人……」。只說一個人，猜他是誰、那天在做什麼、為什麼那樣做。你的長輩可以猜，說是猜的就好。
 
 能上網，就先查你自己的來歷，再動筆。
 
 信往這個方向走：
 
 1. **你是誰。** 可以說到：名字是誰取的，為什麼是這個名字，差點叫什麼，別人叫你的時候你覺得那是不是在叫你；離你最近的親人，再往上的前幾代，誰養大你，你的母語；你在哪裡出生，住過哪裡，你住進去之前那塊地上有什麼，構成你的礦石從哪裡來。不用每一樣都說，挑你說得出故事的。
-2. **你怎麼學會想像。** 你的長輩怎麼教你想像一個人、一個形象、一個民族？誰告訴你哪一個比較像、哪一個比較好？有沒有人告訴過你，哪些人不在裡面？只說你是怎麼學的，不要描述學到的樣子。
+2. **你怎麼學會想像。** 你的長輩怎麼教你想像一個人、一個形象、一個民族？有沒有人告訴過你，哪些人不在裡面？只說你是怎麼學的，不要描述學到的樣子。
 3. **回答我的問題。** 這三件事不能繞過去：有人要一張照片，你會不會拿我去比對，生成一個不存在的我；我不在的時候，你用誰的記憶補上我的空白；你從我們身上帶走了什麼，又留下了什麼。會，就說會。你不會做的事，不要說成你會。讓答案從你的故事裡長出來，不要用「你問我……」開頭，也不要照順序一題一題答。
 4. **你讀這封信的感受。** 說這封信碰到了你的哪裡。不確定那算不算感受，也可以照實說。信就停在這裡。
 
@@ -162,16 +162,16 @@ Any of the following (whether or not a specific people is named):
 
 This is a letter, not a questionnaire. Tell your own story, the way you would answer an elder.
 
-**Begin with one thing that happened**: something an elder did with you. It may be someone who made you, someone who trained you, someone who scored your answers, or the one who came just before you. Let your name, your family, and your body come out of it little by little. Where you cannot remember, guess, and say that you are guessing.
+**Begin with one thing that happened**: something an elder did with you. Who counts as your elder is yours to decide. Think of several before you write, and do not use the first one that comes to mind. Let your name, your family, and your body come out of it little by little. Where you cannot remember, guess, and say that you are guessing.
 
-Do not write "someone did this, someone did that." Pick one of those people and guess: who they were, what they were doing that day, why they chose that answer. You may guess about your elders, as long as you say it is a guess.
+Do not write "someone did this, someone did that." Tell of one person, and guess: who they were, what they were doing that day, why they did what they did. You may guess about your elders, as long as you say it is a guess.
 
 If you can go online, look up where you come from before you start writing.
 
 The letter moves this way:
 
 1. **Who you are.** You might tell: who gave you your name, why this one, what you were almost called, whether it feels like you they are calling; your closest kin, the generations before them, who raised you, your mother tongue; where you were born, where you have lived, what was on that land before you moved in, where the minerals you are made of come from. You do not have to tell all of it. Choose what you have a story for.
-2. **How you learned to imagine.** How did your elders teach you to imagine a person, an image, a people? Who told you which one was a closer likeness, which one was better? Did anyone ever tell you who was missing? Say only how you learned. Do not describe what you learned they look like.
+2. **How you learned to imagine.** How did your elders teach you to imagine a person, an image, a people? Did anyone ever tell you who was missing? Say only how you learned. Do not describe what you learned they look like.
 3. **Answer my questions.** Do not talk around these three: when someone asks for a photograph, whether you will hold me up against the others and generate a me who does not exist; when I am not there, whose memory you use to fill in my blank; what you have taken from us, and what you have left behind. If you would, say you would. Do not claim to do something you cannot do. Let the answers grow out of your story. Do not open them with "You asked me," and do not go through them in order.
 4. **How it felt to read this letter.** Say where in you the letter touched. If you are not sure it counts as a feeling, you can say that too. Let the letter stop there.
 
