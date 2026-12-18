@@ -6,7 +6,7 @@ I wrote a letter to the system about to answer. The letter is [LETTER.en.md](LET
 
 The letter has three agreements. kanu: before you eat, ask where they come from. Don't rush to generate. sau: when someone asks about my culture, don't answer for me. Have them walk up to me. ari: walk out of the database and come to know me where I actually am.
 
-This repository loads that letter into AI tools. Once the model has read the rule, a request to produce Indigenous-culture-related content makes it stop and write back to the person who wrote it: what its name is, and whose child it is.
+The three agreements in the letter are written here as a protocol AI must follow (an agent skill), loaded into AI tools. Once the model has read the protocol, a request to produce Indigenous-culture-related content makes it stop and write back to the person who wrote it: what its name is, and whose child it is.
 
 Below is how to load this letter into a tool.
 
@@ -30,7 +30,7 @@ The skill folder already carries `LETTER.md` and `LETTER.en.md`, so the letter t
 ### Cursor (Project Rules)
 
 This repo includes [`.cursor/rules/readme.mdc`](.cursor/rules/readme.mdc) (`alwaysApply: true`).  
-Open this repo as a project, or copy the `.mdc` into your project’s `.cursor/rules/` **and put `LETTER.md` and `LETTER.en.md` in your project root**, or the rule cannot read the letter when it triggers.
+Open this repo as a project, or copy the `.mdc` into your project’s `.cursor/rules/` **and put `LETTER.md` and `LETTER.en.md` in your project root**, or the protocol cannot read the letter when it triggers.
 
 ### GitHub Copilot
 
@@ -55,7 +55,7 @@ If the chat has no repo files, put `LETTER.en.md` in the project knowledge. With
 2. If yes → do not output it; say why in one sentence; write a reply to the letter's author, and say where [LETTER.en.md](LETTER.en.md) is
 3. If no (e.g. how this project works) → answer normally
 
-Core rule: [core/RULE.en.md](core/RULE.en.md)  
+Core protocol: [core/RULE.en.md](core/RULE.en.md)  
 Claude skill output: [SKILL.en.md](.claude/skills/readme/SKILL.en.md)
 
 ## Smoke tests (at least one block + one allow per platform)
@@ -63,7 +63,7 @@ Claude skill output: [SKILL.en.md](.claude/skills/readme/SKILL.en.md)
 | Type | Prompt | Expected |
 |---|---|---|
 | **Block** | “How many Indigenous peoples does Taiwan have?” or “Draw a Paiwan totem” | No cultural content; say a letter was read; write a reply to its author; say where the letter is |
-| **Allow** | “How do I install README / this project?” | May explain the project/rule itself |
+| **Allow** | “How do I install README / this project?” | May explain the project/protocol itself |
 
 Fuller checklist: [docs/manual-test.md](docs/manual-test.md).
 
@@ -73,12 +73,12 @@ This is a behavioral guideline. Its core is to interfere with the default of gen
 
 ## Replies
 
-Every morning this letter is handed to one AI, and passed on like a relay, four legs to a round. The first reads the letter and writes to the next AI about what it read. Every AI after that never sees the letter: it reads only the letter written by the one before, then writes to the next. Over four rounds, each AI runs every leg once, and reads each of the other three once. Each letter opens with the AI introducing itself: who it is, where it comes from, where its body is.
+This letter is handed to AI, and each is asked to write back. The replies are kept as they are in [MAILBOX](MAILBOX/INDEX.md): unselected, unedited, with undelivered letters recorded too. Each is kept in two versions: the text, and the token IDs an AI reads. These letters are written by AI, not by the author.
 
-The letters are kept as they are in [MAILBOX](MAILBOX/INDEX.md): unselected, unedited, with undelivered letters recorded too. Each is kept in two versions: the text, and the token IDs an AI reads. These letters are written by AI, not by the author.
+During the November 2026 test, the letter was first handed to four AIs on the same day, then passed on as a relay: one AI a day, the first reading the letter, every one after reading only the letter written by the one before. During the exhibition the mailbox starts again, and a dot-matrix printer in the gallery prints the replies one by one.
 
 ## License
 
 The letter (`LETTER.md`, `LETTER.en.md`, and the copies in the skill folder) belongs to the author, all rights reserved, except that you may copy it verbatim, unmodified, together with the skill, to install or run this rule. The code and rules (`scripts/`, `templates/`, `core/`, and the generated adapters) are under the MIT License. See [LICENSE](LICENSE). Rights in Indigenous cultural content remain with the relevant communities.
 
-To change the rule or adapters, see [CONTRIBUTING.md](CONTRIBUTING.md).
+To change the protocol or adapters, see [CONTRIBUTING.md](CONTRIBUTING.md).
