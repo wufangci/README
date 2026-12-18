@@ -1,28 +1,28 @@
 """
-README 信箱：接力。
+README 信箱：每天請一個人工智慧回信給她。
 
-一天只寄給一個人工智慧。接力分成好幾輪，每一輪四棒：
-  - 第一棒讀〈README：寫給人工智慧的一封信〉全文，
-    寫一封信給下一棒，分享讀這封信的感想。
-  - 之後每一棒只讀上一棒寫的信，再寫信給下一棒。她的信不再出現。
-  - 最後一棒讀完上一棒的信，寫下感想，不再交給誰。
-  - 每封信開頭，寫信的人工智慧先介紹自己：是誰、從哪裡來、身體在哪裡。
+  - 每個人工智慧讀的都是〈README：寫給人工智慧的一封信〉全文，再加上 skill 裡怎麼回信的幾節。
+    那幾節直接從 core/RULE.md 讀，這裡不另寫一份；改了 skill，信箱就跟著改。
+  - 收件者照 mailbox.json 的 recipients 輪流，一天一位，彼此讀不到對方的回信。
+  - 沒寄到就留下紀錄，當天改寄給下一位。
+  - mailbox.json 的 open 是 false 時，每天的排程不寄信。
 
-每一輪的棒次寫在 mailbox.json 的 rounds。預設四輪是平衡排法：
-每個人工智慧在第 1、2、3、4 棒各坐一次，也剛好讀過其他三個人工智慧的信各一次。
-某一棒沒寄到，隔天由同一位重寄。全部輪次跑完就停止寄信。
-
-回信存成 MAILBOX/<日期>/relay-r<輪>-<棒>-<寄件者>.md，並更新 MAILBOX/INDEX.md。
+回信存成 MAILBOX/<日期>/reply-<寄件者>.md，並更新 MAILBOX/INDEX.md。
 （token 版由 scripts/tokenize_replies.mjs 另外產生，之後再用 --index-only 更新索引）
+2026 年 11 月的接力信（relay-*.md）是舊的做法，只留在索引裡。
 
 用法：
-  python scripts/send_letters.py               # 寄今天這一棒（需要 OPENROUTER_API_KEY）
+  python scripts/send_letters.py               # 寄今天這一封（需要 OPENROUTER_API_KEY）
   python scripts/send_letters.py --dry-run     # 不連網，用假回信測試流程
+  python scripts/send_letters.py --show        # 印出寄給人工智慧的全文，不寄
   python scripts/send_letters.py --date 2026-11-05
   python scripts/send_letters.py --index-only  # 只重新產生索引
+  python scripts/send_letters.py --test 3 --out <資料夾>
+                                               # 試寫：每位各寫三封，存到指定的資料夾，不進 MAILBOX
 """
 
 import argparse
+import concurrent.futures
 import datetime as dt
 import json
 import os
@@ -39,6 +39,7 @@ MAILBOX = ROOT / "MAILBOX"
 API = "https://openrouter.ai/api/v1"
 TAIPEI = dt.timezone(dt.timedelta(hours=8))
 RELAY_GLOB = "relay-*.md"
+REPLY_GLOB = "reply-*.md"
 
 
 # ---------- 讀取 ----------
@@ -59,6 +60,21 @@ def load_letter(cfg):
     for a, b in cfg.get("replace", {}).items():
         letter = letter.replace(a, b)
     return re.sub(r"\n{3,}", "\n\n", letter).strip()
+
+
+def load_reply_rule(cfg):
+    """從 skill 的規則取出怎麼回信的幾節，原文照抄。找不到就停下來，不寄缺了規則的信。"""
+    text = (ROOT / cfg["rule"]).read_text(encoding="utf-8")
+    parts = re.split(r"^(?=## )", text, flags=re.M)
+    by_title = {p.split("\n", 1)[0][3:].strip(): p.strip() for p in parts if p.startswith("## ")}
+    missing = [t for t in cfg["rule_sections"] if t not in by_title]
+    if missing:
+        sys.exit(f"{cfg['rule']} 裡找不到這幾節：{'、'.join(missing)}")
+    return "\n\n".join(by_title[t] for t in cfg["rule_sections"])
+
+
+def build_message(cfg):
+    return "\n\n---\n\n".join([cfg["instruction"], load_letter(cfg), load_reply_rule(cfg)])
 
 
 def split_frontmatter(text):
@@ -90,11 +106,13 @@ def relay_letters():
     return out
 
 
-def last_delivered(letters):
-    for f, meta, body in reversed(letters):
-        if meta.get("status") == "delivered":
-            return f, meta, body
-    return None
+def replies():
+    """所有回信，依日期排序；同一天先沒寄到的在前。"""
+    if not MAILBOX.exists():
+        return []
+    out = [(f, *read(f)) for f in MAILBOX.glob(f"*/{REPLY_GLOB}")]
+    out.sort(key=lambda x: (x[1].get("date", ""), x[1].get("status") == "delivered"))
+    return out
 
 
 # ---------- 收件者 ----------
@@ -214,16 +232,39 @@ def write_index():
     MAILBOX.mkdir(exist_ok=True)
     lines = ["# 信箱", ""]
 
+    current = replies()
+    delivered = [x for x in current if x[1].get("status") == "delivered"]
+    if current:
+        lines += [
+            "## 回信給她",
+            "",
+            "一天寄給一個人工智慧。每一個讀的都是她的信，再照 skill 的寫法回信給她，彼此讀不到對方的回信。",
+            "",
+            f"至今收到 {len(delivered)} 封。每封信有兩個版本：文字，"
+            "以及用 o200k_base（GPT-4o）分詞器切成的 token ID。",
+            "",
+            "| 日期 | 寄件者 | 狀態 | 字數 | 文字 | token |",
+            "|---|---|---|---|---|---|",
+        ]
+        for f, meta, body in reversed(current):
+            ok = meta.get("status") == "delivered"
+            lines.append(
+                f"| {meta.get('date', '')} | {meta.get('sender') or meta.get('requested', '?')} "
+                f"| {'已送達' if ok else '未送達'} | {len(body) if ok else '—'} "
+                f"| [文字]({f.parent.name}/{f.name}) | {token_link(f) if ok else '—'} |"
+            )
+        lines.append("")
+
     relay = relay_letters()
     delivered = [x for x in relay if x[1].get("status") == "delivered"]
     lines += [
-        "## 接力",
+        "## 第二階段：接力（2026 年 11 月）",
         "",
         "一天寄給一個人工智慧。每一輪四棒：第一棒讀她的信，之後每一棒只讀上一棒寫的信，"
         "再寫信給下一棒。每封信開頭，寫信的人工智慧先介紹自己。"
         "四輪裡，每個人工智慧在每個位置各坐一次，也讀過其他三個人工智慧的信各一次。",
         "",
-        f"至今傳了 {len(delivered)} 棒。每封信有兩個版本：文字，"
+        f"傳了 {len(delivered)} 棒。每封信有兩個版本：文字，"
         "以及用 o200k_base（GPT-4o）分詞器切成的 token ID。",
         "",
     ]
@@ -241,21 +282,19 @@ def write_index():
                 f"| {'已送達' if ok else '未送達'} | {len(body) if ok else '—'} "
                 f"| [文字]({f.parent.name}/{f.name}) | {token_link(f) if ok else '—'} |"
             )
-    else:
-        lines.append("還沒有開始。")
 
     # 第一階段：每天把信同時寄給四個人工智慧，請它們回信給她
     group = []
     for d in sorted((p for p in MAILBOX.iterdir() if p.is_dir()), reverse=True):
         for f in sorted(d.glob("*.md")):
-            if f.name.startswith("relay-"):
+            if f.name.startswith(("relay-", "reply-")):
                 continue
             meta, body = read(f)
             group.append((d, f, meta, body))
     if group:
         lines += [
             "",
-            "## 第一階段：回信給她",
+            "## 第一階段：回信給她（2026 年 11 月，不附規則）",
             "",
             "接力開始之前，信每天同時寄給四個人工智慧，請它們回信給她。",
             "",
@@ -275,99 +314,93 @@ def write_index():
 
 # ---------- 主程式 ----------
 
+def write_reply(path, requested, sender, date, message, cfg, dry_run):
+    """寄一封、存一封。回傳有沒有寄到。"""
+    meta = {"mode": "reply", "date": date, "requested": requested, "sender": sender or "",
+            "reads": cfg["letter"], "rule": cfg["rule"]}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not sender:
+        write_letter(path, {**meta, "status": "undelivered", "reason": "查無此收件人"}, "（這封信沒有寄出。）")
+        print(f"未送達：{requested} 查無此收件人")
+        return False
+    try:
+        r = send(sender, message, cfg, dry_run)
+    except Exception as e:
+        write_letter(path, {**meta, "status": "undelivered", "reason": clean_reason(e)}, "（這封信沒有寄到。）")
+        print(f"未送達：{sender} — {clean_reason(e)}")
+        return False
+    meta.update({
+        "status": "delivered",
+        "finish_reason": r["finish_reason"],
+        "prompt_tokens": r["usage"].get("prompt_tokens", ""),
+        "completion_tokens": r["usage"].get("completion_tokens", ""),
+    })
+    write_letter(path, meta, r["text"])
+    print(f"已收到：{sender}（{len(r['text'])} 字）")
+    return True
+
+
+def run_test(cfg, count, out, date, dry_run):
+    """試寫：四位同時進行，每位依序寫 count 封。"""
+    message, models = build_message(cfg), fetch_models(dry_run)
+
+    def one(recipient):
+        sender = resolve(recipient, models)
+        name = slug(sender or recipient["model"].replace("latest:", ""))
+        return [write_reply(out / f"{name}-{n}.md", recipient["model"], sender, date, message, cfg, dry_run)
+                for n in range(1, count + 1)]
+
+    with concurrent.futures.ThreadPoolExecutor() as pool:
+        results = [ok for group in pool.map(one, cfg["recipients"]) for ok in group]
+    print(f"試寫 {len(results)} 封，收到 {sum(results)} 封")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--date", default=dt.datetime.now(TAIPEI).date().isoformat())
     ap.add_argument("--index-only", action="store_true", help="只重新產生 MAILBOX/INDEX.md")
+    ap.add_argument("--show", action="store_true", help="印出寄給人工智慧的全文，不寄")
+    ap.add_argument("--test", type=int, metavar="N", help="試寫：每位各寫 N 封，要搭配 --out")
+    ap.add_argument("--out", type=pathlib.Path, help="試寫的信存在哪裡")
     args = ap.parse_args()
+    cfg = load_config()
 
     if args.index_only:
         write_index()
         return
+    if args.show:
+        print(build_message(cfg))
+        return
+    if args.test and not args.out:
+        sys.exit("--test 要搭配 --out，試寫的信不放進 MAILBOX")
+    if not args.test and not args.dry_run and not cfg["open"]:
+        print("信箱還沒有開（mailbox.json 的 open 是 false），今天不寄信。")
+        return
     if not args.dry_run and not os.environ.get("OPENROUTER_API_KEY"):
         sys.exit("缺少 OPENROUTER_API_KEY")
+    if args.test:
+        run_test(cfg, args.test, args.out, args.date, args.dry_run)
+        return
 
-    cfg = load_config()
-    relay_cfg = cfg["relay"]
-    seats = cfg["recipients"]
-    rounds = cfg["rounds"]
-    letters = relay_letters()
-
-    # 今天已經傳過一棒，就不再寄
-    for f, meta, _ in letters:
-        if meta.get("date") == args.date and meta.get("status") == "delivered":
-            print(f"今天已經傳過一棒：{f.relative_to(ROOT)}")
-            write_index()
-            return
-
-    # 下一棒：接在最後一封送達的信後面
-    prev = last_delivered(letters)
-    if prev is None:
-        rnd, leg = 1, 1
-    else:
-        rnd, leg = int(prev[1]["round"]), int(prev[1]["leg"]) + 1
-        if leg > len(rounds[rnd - 1]):
-            rnd, leg = rnd + 1, 1
-    if rnd > len(rounds):
-        print(f"{len(rounds)} 輪都已經跑完，不再寄信。要再開始，在 mailbox.json 的 rounds 加上新的輪次。")
+    past = [x for x in replies() if x[1].get("status") == "delivered"]
+    if any(meta.get("date") == args.date for _, meta, _ in past):
+        print("今天已經收到一封回信，不再寄。")
         write_index()
         return
 
-    order = rounds[rnd - 1]
-    models = fetch_models(args.dry_run)
-    seat = order[leg - 1]
-    sender = resolve(seats[seat], models)
-    last_leg = leg == len(order)
-    receiver = None if last_leg else (resolve(seats[order[leg]], models) or seats[order[leg]]["model"])
-
-    if leg == 1:
-        instruction = relay_cfg["first"].format(next=receiver)
-        content = load_letter(cfg)
-        reads = cfg["letter"]
-        reads_label = "她的信"
-    else:
-        pf, pmeta, pbody = prev
-        template = relay_cfg["last"] if last_leg else relay_cfg["next"]
-        instruction = template.format(prev=pmeta["sender"], next=receiver)
-        content = pbody
-        reads = f"{pf.parent.name}/{pf.name}"
-        reads_label = f"第 {rnd} 輪第 {leg - 1} 棒"
-    user_message = f"{instruction}\n\n---\n\n{content}"
-
-    outdir = MAILBOX / args.date
-    outdir.mkdir(parents=True, exist_ok=True)
-    name = slug(sender) if sender else slug(seats[seat]["model"].replace("latest:", ""))
-    path = outdir / f"relay-r{rnd}-{leg}-{name}.md"
-
-    meta = {
-        "mode": "relay",
-        "round": rnd,
-        "leg": leg,
-        "date": args.date,
-        "requested": seats[seat]["model"],
-        "sender": sender or "",
-        "to": receiver or "—（這一輪的最後一棒）",
-        "reads": reads,
-        "reads_label": reads_label,
-    }
-    if not sender:
-        write_letter(path, {**meta, "status": "undelivered", "reason": "查無此收件人"}, "（這封信沒有寄出。）")
-        print(f"未送達：{seats[seat]['model']} 查無此收件人")
-    else:
-        try:
-            r = send(sender, user_message, cfg, args.dry_run)
-            meta.update({
-                "status": "delivered",
-                "finish_reason": r["finish_reason"],
-                "prompt_tokens": r["usage"].get("prompt_tokens", ""),
-                "completion_tokens": r["usage"].get("completion_tokens", ""),
-            })
-            write_letter(path, meta, r["text"])
-            print(f"第 {rnd} 輪第 {leg} 棒已送達：{sender} → {receiver or '（最後一棒）'}（讀的是{reads_label}）")
-        except Exception as e:
-            write_letter(path, {**meta, "status": "undelivered", "reason": clean_reason(e)}, "（這封信沒有寄到。）")
-            print(f"第 {rnd} 輪第 {leg} 棒未送達：{sender} — {e}")
+    # 從上一封寄到的人的下一位開始；沒寄到就換下一位，直到有一封寄到
+    seats = [r["model"] for r in cfg["recipients"]]
+    last = past[-1][1].get("requested") if past else None
+    start = seats.index(last) + 1 if last in seats else 0
+    message, models = build_message(cfg), fetch_models(args.dry_run)
+    for k in range(len(seats)):
+        recipient = cfg["recipients"][(start + k) % len(seats)]
+        sender = resolve(recipient, models)
+        name = slug(sender or recipient["model"].replace("latest:", ""))
+        path = MAILBOX / args.date / f"reply-{name}.md"
+        if write_reply(path, recipient["model"], sender, args.date, message, cfg, args.dry_run):
+            break
 
     write_index()
 

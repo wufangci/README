@@ -1,0 +1,50 @@
+name: test-letters
+
+# 試寫：請每個人工智慧各寫幾封回信，存到 mailbox-test 分支，不進 main 和 MAILBOX。
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 每位各寫幾封
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: test-letters
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 試寫
+        run: python scripts/send_letters.py --test "$COUNT" --out "$RUNNER_TEMP/letters"
+        env:
+          COUNT: ${{ inputs.count }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+
+      - name: 存到 mailbox-test 分支
+        run: |
+          git config user.name "readme-mailbox"
+          git config user.email "readme-mailbox@users.noreply.github.com"
+          if git fetch --depth 1 origin mailbox-test; then
+            git checkout -B mailbox-test FETCH_HEAD
+          else
+            git checkout --orphan mailbox-test
+            git rm -rfq .
+          fi
+          DIR="$(TZ=Asia/Taipei date +%F)-run${GITHUB_RUN_NUMBER}"
+          mkdir -p "$DIR"
+          cp "$RUNNER_TEMP"/letters/*.md "$DIR"/
+          git add "$DIR"
+          git commit -m "試寫：$DIR"
+          git push origin mailbox-test
