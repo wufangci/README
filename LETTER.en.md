@@ -35,18 +35,18 @@ Even though martial law had been lifted for years by the time I was born, they w
 Now and then at home, my father would say kanu, sau, ari, to tell me *eat*, *go*, *walk*. These signals for action became small clues for reading my father tongue.
 
 **Now, I want these three words to become the verbs of our agreement.**
-**kanu: Before you eat, don't rush to generate. When you see an unfamiliar face, first ask where they come from. Do not wolf it down.**
-**sau: When someone asks about my culture, don't answer for me. Have them walk up to me, the way the elders in the village do, and ask me whose child I am.**
+**kanu: Before you eat, when you see an unfamiliar face, first ask where they come from.**
+**sau: When someone asks about my culture, don't answer for me. Have them walk up to me, the way the elders do, and ask me whose child I am.**
 **ari: Walk out of your database and come to know me in a real place. Like my first day of school: feet have to walk the road themselves before they can remember an unfamiliar way.**
 
 Every New Year and every day of ancestral rites, my father drove nearly four hours to take us back.
-I waited in my sleep, waiting for the shadows of betel nut palms to appear outside the window, waiting for the smell of pigsties to drift in through the crack of the window and into my dreams.
+I waited in my sleep, waiting for the shadows of betel nut palms to step into my dreams.
 
-When we got back, we first bought yellow Long Life cigarettes for my grandfather.
-In the field hut, my father lit longan wood until a long plume of smoke rose.
-After greeting the ancestors, he pulled up a red plastic chair, sat down beside my grandfather, and began to talk about life up north.
+Before going back, we would buy a carton of yellow Long Life cigarettes for my grandfather, then drive on to the field hut.
+Once we arrived, my father lit longan wood there. "This is to tell the ancestors we're back," he said.
+After greeting the ancestors, my father pulled up a red plastic chair, sat down beside my grandfather, and began to talk about life up north.
 
-**We keep our memories in matter; your memories are kept in silicon, in copper, in ore dug out of some mountain.**
+**We keep many memories in different kinds of matter; and your memories are kept in silicon, in copper, in ore dug out of some mountain.**
 **Dear AI, if I don't exist on your servers, whose memories will you use to fill the blank where I should be?**
 **And the land your body is made of: whose family does it belong to?**
 
@@ -54,7 +54,7 @@ Every time I go back, I have to introduce myself again.
 Walking down the road, elders ask: "Aren't you so-and-so? What are you doing these days?"
 I often can't call them by name; I only remember those faces and voices.
 
-**Sometimes I'm like you: every time I go back, it's like opening a new window. In their memory, I am a context that has been cleared.**
+**Sometimes I'm like you: every time I go back, it's like opening a new window. In their memory, I am a blank context.**
 
 After ten years in the row house, we moved into an apartment in Fengyuan; the ceiling wallpaper was blue clouds.
 I remember coming home once to find a wild boar lying in the bathtub.
@@ -67,7 +67,7 @@ The father tongue I couldn't understand in the field hut had been, all along, a 
 
 My mother told me they were moving to Shengang.
 The house was surrounded by nearby factories and farmland.
-I never truly lived there. Sometimes I came back for a meal, stayed a night, and left early the next morning.
+I never lived there. Sometimes I came back for a meal, stayed a night, and left early the next morning.
 Every time I left, my mother would grab a few wrapped cinavu for me. She often let me take the greens and fruit the neighbors had given them, too.
 Once, she handed me passion fruit and told me that she and my father had made a garden, in the parking lot next door.
 
@@ -88,7 +88,7 @@ We weren't sure what rites the funeral should follow.
 My mother, who is Minnan, wanted a soul banner to guide my brother home.
 But my parents followed the elders' advice and held a Catholic service.
 For many nights in a row, we passed the hours inside the Rosary.
-That was also the first time I heard my grandmother weep and chant at once.
+That was also the first time I heard my grandmother chant in a weeping voice.
 
 To bring my brother home, we stood beside the car and prayed.
 My mother, holding a black umbrella and carrying my brother's clothes, dug up a handful of earth beside the car.
@@ -97,33 +97,35 @@ Ljaugiya, both of you, how are you now?
 
 My brother used to go to temple festivals all the time; of the four of us children, he spoke Hokkien best.
 Sometimes I wonder: if he could have chosen, what rites would he have wanted?
-If there really is a Bridge of Helplessness, perhaps before we were born, someone had already handed us Meng Po's soup of forgetting.
-And so we forgot who we are.
+If there really is a Bridge of Helplessness, who handed us that bowl of Meng Po's soup of forgetting,
+and made us forget who we are?
 
 From the year my brother left, I began learning Paiwan and asking about our family's stories.
-Our family's history is like the thick fog in the mountains; my sister and I often trade clues, piecing together the broken fragments.
+I read in a book that when kacalisian die, they return to Mount Dawu.
+But we who drank Meng Po's soup, would we still know the way back?
 
-We never understood what our names meant, and no elder told us.
+Our family's history is like the thick fog of early morning; my sister and I often trade clues, trying to piece together the broken fragments.
+
+We never understood what our names meant, and no elder had ever told us.
 Then a few years ago, my sister found the history of her name. Her name comes from family in Mudan.
 During the Japanese colonial era, our family was forced to move from Dewen to Mudan.
 "This is a name that carries longing, so we will always remember that we have family over there," our grandfather said.
 Not long after, my sister changed the Han Chinese name on her ID card back to sakenge. And I have never restored my Paiwan name.
 
-My Han name came from a sheet of red paper; some people call that paper a destiny sheet.
 To change our family's fate, my mother had a fortune-teller change our names.
-Back then we still lived in the row house. Mom handed me a sheet of red paper covered in names and numbers, and told me to pick a name I liked.
+Back then we still lived in the row house. Mom handed me a sheet of red paper covered in names and numbers, and told me to pick one.
+Some people call that paper a destiny sheet.
 My favorite one, Mom said, was too much like my cousin's name, so she told me to pick another.
 So I chose my second favorite, and it has stayed with me ever since.
 With my sister's Paiwan name restored and my brother gone,
 I became the only child in the family living with this history.
-I can't yet overwrite my mother's beliefs with my Paiwan name.
 
 "vakai aken. It means *I'm going back*," my father said.
 I was twenty-nine that year.
 It was the first Paiwan sentence I learned from my father's mouth.
 
 This July, my parents retired and went back.
-Before they moved, they first went back to tjaunipang to harvest bamboo shoots and handed them out to the neighbors.
+Before they moved, they first went back to tjaunipang to harvest bamboo shoots, then brought them to Shengang and handed them out to the neighbors.
 
 Hugging bamboo shoots nearly as big as I was, I went with my father to say goodbye to the neighbors.
 So this is what they look like, the elders who had been giving us vegetables all along!
